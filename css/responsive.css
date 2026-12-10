@@ -265,49 +265,6 @@ main {
   bottom: 16px;
 }
 
-/* 10. Учебный диагностический блок JavaScript (ПР №15) в едином стиле */
-.js-check {
-  padding: 22px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-card);
-  box-shadow: var(--shadow-sm);
-}
-
-.js-message {
-  margin: 0 0 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-success);
-}
-
-.js-message::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-success);
-  flex-shrink: 0;
-}
-
-.product-output {
-  margin: 0;
-  padding: 16px 18px;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: var(--color-on-dark);
-  background-color: var(--color-dark);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.65;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ==========================================================================
    Медиазапросы (Mobile First: min-width)
    ========================================================================== */

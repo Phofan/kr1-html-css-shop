@@ -177,7 +177,7 @@ GitHub Pages: https://phofan.github.io/kr1-html-css-shop/
 
 ### Реализованный JavaScript-функционал
 
-1. **ПР №15 (база JS):** объект товара `product`, типы данных (`string`, `number`, `boolean`, `object`), арифметические/сравнительные/логические операторы, функции `formatPrice`, `calculateDiscount`, `calculateFinalPrice`, `getProductStatus`, `createProductSummary`, вывод в консоль (`console.log`, `console.table`) и безопасный вывод на страницу через `textContent`.
+1. **ПР №15 (база JS):** объект товара `product`, типы данных (`string`, `number`, `boolean`, `object`), арифметические/сравнительные/логические операторы, функции `formatPrice`, `calculateDiscount`, `calculateFinalPrice`, `getProductStatus`, `createProductSummary`, вывод результатов в консоль (`console.log`, `console.table`).
 2. **Фича 1 — Интерактивный каталог (`js/catalog.js`):** рендер 15 карточек из массива `products` (`js/data.js`) безопасными DOM-методами (`createElement` + `textContent`), живой поиск, фильтрация по категориям, цене (`От`/`До`), наличию и избранному, сортировка по цене/рейтингу/названию и сброс фильтров.
 3. **Фича 2 — Корзина с `localStorage` (`js/cart.js` + `cart.html`):** добавление товаров с любой карточки, счётчик в шапке на всех страницах, изменение количества (`+`/`−`), удаление, очистка, авторасчёт скидки и доставки, toast-уведомления.
 4. **Фича 3 — JS-валидация форм (`js/validation.js` + `js/modal.js`):** проверка имени, e-mail, телефона, темы и согласия в `order.html` и модальном окне `index.html`, вывод ошибок в DOM под полями (`aria-invalid="true"`, `role="alert"`), имитация отправки и сохранение последней заявки.
