@@ -17,8 +17,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
-  <script src="js/widgets.js" defer></script>
-  <script src="js/account.js" defer></script>
+  <script src="js/react-widgets.bundle.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -80,106 +79,7 @@
       </p>
     </section>
 
-    <section class="section account-login" id="account-login-section">
-      <form class="order-form" id="account-login-form" action="#">
-        <h2 class="account-card__title">Вход в профиль</h2>
-        <div class="order-form__field">
-          <label class="order-form__label" for="login-name">Имя и фамилия</label>
-          <input class="order-form__input" id="login-name" type="text" placeholder="Матвей Серебрянников" required>
-        </div>
-        <div class="order-form__field">
-          <label class="order-form__label" for="login-email">E-mail</label>
-          <input class="order-form__input" id="login-email" type="email" placeholder="matvei@techmirea.ru" required>
-        </div>
-        <div class="order-form__actions">
-          <button class="button button--primary" type="submit">Войти</button>
-          <button class="button button--secondary" type="button" id="account-demo-btn">Демо-вход</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="section" id="account-dashboard" hidden>
-      <div class="account-header">
-        <div class="account-header__user">
-          <span class="account-avatar" id="account-avatar" aria-hidden="true">МС</span>
-          <div>
-            <h2 class="account-header__name" id="account-display-name">Покупатель</h2>
-            <p class="account-header__email" id="account-display-email">client@techmirea.ru</p>
-          </div>
-        </div>
-        <button class="button button--secondary" type="button" id="account-logout-btn">Выйти</button>
-      </div>
-
-      <div class="stats-grid section">
-        <article class="stat-card">
-          <p class="stat-card__value" id="account-orders-stat">2</p>
-          <p class="stat-card__label">Оформленных заказов</p>
-        </article>
-        <article class="stat-card">
-          <p class="stat-card__value" id="account-fav-stat">0 шт.</p>
-          <p class="stat-card__label">Товаров в избранном</p>
-        </article>
-        <article class="stat-card">
-          <p class="stat-card__value" id="account-cart-stat">0 шт.</p>
-          <p class="stat-card__label">Товаров в корзине</p>
-        </article>
-        <article class="stat-card">
-          <p class="stat-card__value">10%</p>
-          <p class="stat-card__label">Персональная скидка клиента</p>
-        </article>
-      </div>
-
-      <div class="account-grid">
-        <article class="account-card">
-          <h3 class="account-card__title">История заказов</h3>
-          <div class="account-orders-list" id="account-orders-list"></div>
-        </article>
-
-        <article class="account-card">
-          <h3 class="account-card__title">Мои данные</h3>
-          <form id="account-profile-form" action="#">
-            <div class="order-form__field">
-              <label class="order-form__label" for="profile-name">Имя</label>
-              <input class="order-form__input" id="profile-name" type="text" required>
-            </div>
-            <div class="order-form__field">
-              <label class="order-form__label" for="profile-email">E-mail</label>
-              <input class="order-form__input" id="profile-email" type="email" required>
-            </div>
-            <div class="order-form__field">
-              <label class="order-form__label" for="profile-phone">Телефон</label>
-              <input class="order-form__input" id="profile-phone" type="tel" placeholder="+7 (900) 000-00-00">
-            </div>
-            <button class="button button--primary" type="submit">Сохранить профиль</button>
-          </form>
-        </article>
-
-        <article class="account-card">
-          <h3 class="account-card__title">Избранные товары</h3>
-          <div class="favorites-dialog__body" id="account-favorites-list"></div>
-        </article>
-
-        <article class="account-card">
-          <h3 class="account-card__title">Уведомления</h3>
-          <div class="account-orders-list">
-            <div class="account-order-row">
-              <div>
-                <p class="account-order-row__id">Сегодня</p>
-                <p class="account-order-row__title">Скидка 10% на Ультрабук AirBook 14 активна в каталоге</p>
-              </div>
-              <span class="account-status">Акция</span>
-            </div>
-            <div class="account-order-row">
-              <div>
-                <p class="account-order-row__id">08.12.2026</p>
-                <p class="account-order-row__title">Заказ TM-2026-1089 готов к самовывозу на пр-те Вернадского, 78</p>
-              </div>
-              <span class="account-status">Готов</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
+    <div id="account-react-root"></div>
   </main>
 
   <footer class="site-footer">

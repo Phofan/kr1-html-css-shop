@@ -1,0 +1,16 @@
+{
+  "name": "techmirea-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Интернет-магазин электроники techmirea с 5 интерактивными фичами на React 19",
+  "scripts": {
+    "build:react": "node scripts/build-react.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

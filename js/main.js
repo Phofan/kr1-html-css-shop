@@ -208,6 +208,9 @@ function initProductDetailPage() {
   }
   if (compareBtn) {
     compareBtn.setAttribute('data-compare-id', String(item.id));
+    if (typeof window.syncCompareButtons === 'function') {
+      window.syncCompareButtons();
+    }
   }
 }
 
@@ -275,9 +278,4 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof initOrderModal === 'function') initOrderModal();
   if (typeof initFormValidation === 'function') initFormValidation();
   initFavorites();
-  if (typeof initHeaderFavoritesDrawer === 'function') initHeaderFavoritesDrawer();
-  if (typeof initCompareWidget === 'function') initCompareWidget();
-  if (typeof initReviewWizards === 'function') initReviewWizards();
-  if (typeof initChatWidget === 'function') initChatWidget();
-  if (typeof initAccountPage === 'function') initAccountPage();
 });

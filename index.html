@@ -19,7 +19,7 @@
   <script src="js/cart.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/validation.js" defer></script>
-  <script src="js/widgets.js" defer></script>
+  <script src="js/react-widgets.bundle.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -307,52 +307,7 @@
       </div>
     </section>
 
-    <section class="section" id="reviews">
-      <div class="reviews-head">
-        <div>
-          <h2 class="section__title">Отзывы покупателей</h2>
-          <p class="reviews-summary" data-review-summary="shop">Средняя оценка: 4.7 ★ · 3 отзыва</p>
-        </div>
-        <button class="button button--primary" type="button" data-open-review-wizard="shop">Написать отзыв</button>
-      </div>
-
-      <div class="review-wizard" data-review-wizard="shop" hidden></div>
-
-      <div class="reviews" data-reviews-list="shop">
-        <article class="review-card">
-          <div class="review-card__header">
-            <h3 class="review-card__author">Алексей Смирнов</h3>
-            <span class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</span>
-          </div>
-          <p class="review-card__text">
-            Отличный магазин! Быстро оформил заявку через форму, менеджер перезвонил в течение 15 минут.
-          </p>
-          <time class="review-card__date" datetime="2026-10-10">10 октября 2026</time>
-        </article>
-
-        <article class="review-card">
-          <div class="review-card__header">
-            <h3 class="review-card__author">Мария Иванова</h3>
-            <span class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</span>
-          </div>
-          <p class="review-card__text">
-            Заказывала Ультрабук AirBook 14 по акции. Качество полностью соответствует описанию и таблице характеристик.
-          </p>
-          <time class="review-card__date" datetime="2026-10-12">12 октября 2026</time>
-        </article>
-
-        <article class="review-card">
-          <div class="review-card__header">
-            <h3 class="review-card__author">Дмитрий Козлов</h3>
-            <span class="review-card__rating" aria-label="Оценка 4 из 5">★★★★☆</span>
-          </div>
-          <p class="review-card__text">
-            Удобный каталог с фильтрами и понятная навигация по сайту. Доставили точно в выбранную дату.
-          </p>
-          <time class="review-card__date" datetime="2026-10-14">14 октября 2026</time>
-        </article>
-      </div>
-    </section>
+    <section class="section" id="reviews" data-react-reviews="shop" data-reviews-title="Отзывы покупателей"></section>
 
     <section class="section" id="faq">
       <h2 class="section__title">Часто задаваемые вопросы</h2>

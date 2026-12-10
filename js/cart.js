@@ -51,6 +51,7 @@ function updateHeaderCartBadge() {
   badge.textContent = String(total);
   badge.classList.toggle('icon-badge--active', total > 0);
   badge.classList.toggle('cart-badge--active', total > 0);
+  document.dispatchEvent(new CustomEvent('cart:changed'));
 }
 
 function addToCart(productId) {
