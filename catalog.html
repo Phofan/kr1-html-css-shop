@@ -3,58 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
-  <title>Каталог товаров — Учебный интернет-магазин</title>
+  <meta name="description" content="Каталог электроники ShopProject: поиск, фильтрация по категориям и цене, сортировка и корзина.">
+  <title>Каталог товаров — ShopProject</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('shopproject-theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="product.html">Товар</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Заявка</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
+            <a class="site-nav__link site-nav__cart" href="cart.html">
+              Корзина <span class="cart-badge" id="header-cart-count">0</span>
+            </a>
           </li>
         </ul>
       </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему" title="Включить тёмную тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Каталог</span>
+      <span class="breadcrumbs__current" aria-current="page">Каталог</span>
     </nav>
 
     <section class="section">
       <h1 class="section__title">Каталог товаров</h1>
       <p class="section__description">
-        На этой странице представлен учебный каталог товаров.
-        В дальнейшем здесь будут добавлены фильтры, сортировка и более
-        подробные карточки.
+        Ноутбуки, планшеты, аудио, периферия и аксессуары в наличии с официальной гарантией
+        и быстрой доставкой по России.
       </p>
     </section>
 
@@ -62,153 +68,116 @@
       <aside class="catalog-filters">
         <h2 class="catalog-filters__title">Фильтры</h2>
 
-        <form class="filters-form" action="#" method="get">
+        <form class="filters-form" id="catalog-filters-form" action="#" method="get">
+          <div class="filters-form__fieldset">
+            <label class="filters-form__legend" for="catalog-search">Поиск</label>
+            <input class="filters-form__input" id="catalog-search" type="search" placeholder="Ноутбук, наушники, 4K...">
+          </div>
+
           <fieldset class="filters-form__fieldset">
             <legend class="filters-form__legend">Категория</legend>
 
             <label class="filters-form__label">
-              <input type="checkbox" name="category" value="all">
-              Все товары
+              <input type="checkbox" name="category" value="computers">
+              Ноутбуки и планшеты
             </label>
-
             <label class="filters-form__label">
-              <input type="checkbox" name="category" value="popular">
-              Популярные
+              <input type="checkbox" name="category" value="audio">
+              Аудио
             </label>
-
             <label class="filters-form__label">
-              <input type="checkbox" name="category" value="new">
-              Новинки
+              <input type="checkbox" name="category" value="peripherals">
+              Периферия и мониторы
+            </label>
+            <label class="filters-form__label">
+              <input type="checkbox" name="category" value="accessories">
+              Гаджеты и хранение
             </label>
           </fieldset>
 
           <fieldset class="filters-form__fieldset">
-            <legend class="filters-form__legend">Цена</legend>
+            <legend class="filters-form__legend">Цена (руб.)</legend>
 
             <label class="filters-form__label" for="price-from">От</label>
             <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
 
             <label class="filters-form__label" for="price-to">До</label>
-            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="90000">
           </fieldset>
 
-          <button class="button button--primary" type="submit">Применить</button>
+          <fieldset class="filters-form__fieldset">
+            <legend class="filters-form__legend">Дополнительно</legend>
+
+            <label class="filters-form__label">
+              <input type="checkbox" id="only-available">
+              Только в наличии
+            </label>
+            <label class="filters-form__label">
+              <input type="checkbox" id="only-favorites">
+              Только избранное (<span id="favorites-count">0</span>)
+            </label>
+          </fieldset>
+
+          <button class="button button--secondary" type="button" id="filters-reset">Сбросить фильтры</button>
         </form>
       </aside>
 
-      <section class="catalog-products">
-        <h2 class="catalog-products__title">Список товаров</h2>
+      <section class="catalog-products" aria-label="Список товаров">
+        <div class="catalog-toolbar">
+          <p class="catalog-toolbar__count" id="catalog-count" aria-live="polite">Найдено: 15 из 15</p>
 
-        <div class="products-grid">
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <img class="product-card__image" src="images/laptop.png" alt="Ноутбук">
-            <h3 class="product-card__title">Ноутбук</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
+          <div class="catalog-toolbar__sort">
+            <label for="catalog-sort">Сортировка:</label>
+            <select class="catalog-toolbar__select" id="catalog-sort">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="rating-desc">По рейтингу</option>
+              <option value="title-asc">По названию (А–Я)</option>
+            </select>
+          </div>
+        </div>
 
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge product-card__badge--discount">Скидка</span>
-            <h3 class="product-card__title">Товар 2</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
+        <div class="products-grid" id="catalog-grid"></div>
 
-          <article class="product-card product-card--new">
-            <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <h3 class="product-card__title">Товар 3</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--out-of-stock">
-            <h3 class="product-card__title">Товар 4</h3>
-            <p class="product-card__description">Временно отсутствует на складе.</p>
-            <p class="product-card__price">Цена: 2200 руб.</p>
-            <button class="button button--primary button--disabled product-card__button" type="button" disabled>Нет в наличии</button>
-          </article>
-
-          <article class="product-card">
-            <h3 class="product-card__title">Товар 5</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <h3 class="product-card__title">Товар 6</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2800 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge product-card__badge--discount">Скидка</span>
-            <h3 class="product-card__title">Товар 7</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 3000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--new">
-            <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <h3 class="product-card__title">Товар 8</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 3200 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <h3 class="product-card__title">Товар 9</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 3500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--out-of-stock">
-            <h3 class="product-card__title">Товар 10</h3>
-            <p class="product-card__description">Временно отсутствует на складе.</p>
-            <p class="product-card__price">Цена: 3800 руб.</p>
-            <button class="button button--primary button--disabled product-card__button" type="button" disabled>Нет в наличии</button>
-          </article>
-
-          <article class="product-card">
-            <h3 class="product-card__title">Товар 11</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 4000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <h3 class="product-card__title">Товар 12</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 4500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--new">
-            <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <h3 class="product-card__title">Товар 13</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 5000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          По выбранным фильтрам товары не найдены. Попробуйте изменить запрос или сбросить фильтры.
         </div>
       </section>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
+    <div class="site-footer__inner">
+      <div class="site-footer__col">
+        <a class="site-footer__brand" href="index.html">ShopProject</a>
+        <p class="site-footer__text">Интернет-магазин электроники и аксессуаров с доставкой по всей России.</p>
+        <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
+      </div>
 
-  <a class="scroll-top" href="#">↑ Наверх</a>
+      <nav class="site-footer__col" aria-label="Навигация в подвале">
+        <h2 class="site-footer__title">Разделы</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">Главная</a></li>
+          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-footer__link" href="product.html">Карточка товара</a></li>
+          <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
+          <li><a class="site-footer__link" href="order.html">Оформление заявки</a></li>
+          <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Контакты</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
+          <li class="site-footer__text">г. Москва · Ежедневно 09:00–21:00</li>
+        </ul>
+        <a class="button button--primary site-footer__cta" href="order.html">Оформить заявку</a>
+      </div>
+    </div>
+    <a class="scroll-top" href="#"><span aria-hidden="true">↑</span> Наверх</a>
+  </footer>
 </body>
 </html>

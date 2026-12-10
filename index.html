@@ -5,10 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Главная страница учебного интернет-магазина.">
   <title>Учебный интернет-магазин</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('shopproject-theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -17,7 +31,7 @@
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html">Главная</a>
+            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="catalog.html">Каталог</a>
@@ -40,30 +54,73 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__cart" href="cart.html">
+              Корзина <span class="cart-badge" id="header-cart-count">0</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему" title="Включить тёмную тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
-      <h1 class="hero__title">Учебный интернет-магазин</h1>
-      <p class="hero__description">
-        Это стартовая страница учебного frontend-проекта.
-        В дальнейшем на её основе будет разработан многостраничный сайт
-        интернет-магазина или каталога услуг.
-      </p>
-      <a class="button button--primary" href="#popular">Перейти к товарам</a>
+      <div class="hero__content">
+        <p class="hero__eyebrow">Техника и аксессуары · Каталог 2026</p>
+        <h1 class="hero__title">Интернет-магазин электроники ShopProject</h1>
+        <p class="hero__description">
+          Учебный многостраничный магазин с адаптивной вёрсткой, проверкой доступности
+          и интерактивной обработкой товаров на чистом JavaScript.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#popular">Перейти к товарам</a>
+          <a class="button button--ghost" href="catalog.html">Открыть каталог</a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__visual-frame">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/laptop-360.webp 360w, images/laptop-480.webp 480w, images/laptop-690.webp 690w"
+              sizes="(max-width: 899px) 100vw, 420px"
+            >
+            <img
+              class="hero__image"
+              src="images/laptop-690.jpg"
+              srcset="images/laptop-360.jpg 360w, images/laptop-480.jpg 480w, images/laptop-690.jpg 690w"
+              sizes="(max-width: 899px) 100vw, 420px"
+              width="690"
+              height="720"
+              decoding="async"
+              alt="Линейка ультратонких ноутбуков ShopProject в четырёх цветах корпуса"
+            >
+          </picture>
+        </div>
+        <p class="hero__caption">
+          <span>Хит каталога · Ультрабук AirBook 14</span>
+          <strong>от 58 410 руб. (−10%)</strong>
+        </p>
+      </div>
     </section>
 
     <section class="section" id="advantages">
-      <h2 class="section__title">Преимущества проекта</h2>
+      <h2 class="section__title">Почему выбирают ShopProject</h2>
 
       <ul class="advantages-list">
-        <li class="advantages-list__item">понятная HTML-структура;</li>
-        <li class="advantages-list__item">семантические блоки страницы;</li>
-        <li class="advantages-list__item">подключение внешнего CSS-файла;</li>
-        <li class="advantages-list__item">подготовка к разработке многостраничного сайта.</li>
+        <li class="advantages-list__item">Официальная гарантия до 24 месяцев и собственный сервисный центр</li>
+        <li class="advantages-list__item">Проверка комплектации и тест экрана перед выдачей заказа</li>
+        <li class="advantages-list__item">Экспресс-доставка по Москве в день оформления заявки</li>
+        <li class="advantages-list__item">Честные цены, скидка 10% на хиты и помощь в подборе техники</li>
       </ul>
     </section>
 
@@ -73,32 +130,176 @@
       <div class="products-grid">
         <article class="product-card product-card--featured">
           <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/laptop.png" alt="Ноутбук">
-          <h3 class="product-card__title">Ноутбук</h3>
-          <p class="product-card__description">Краткое описание учебного товара.</p>
-          <p class="product-card__price">Цена: 1000 руб.</p>
-          <button class="button button--primary product-card__button" type="button" data-product="Ноутбук">
-            Заказать
-          </button>
+          <button class="fav-btn" type="button" data-fav-id="1" aria-label="Добавить Ультрабук AirBook 14 в избранное" aria-pressed="false">♡</button>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/laptop-360.webp 360w, images/laptop-480.webp 480w, images/laptop-690.webp 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            >
+            <img
+              class="product-card__image"
+              src="images/laptop-690.jpg"
+              srcset="images/laptop-360.jpg 360w, images/laptop-480.jpg 480w, images/laptop-690.jpg 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              width="690"
+              height="720"
+              loading="lazy"
+              alt="Ультратонкие ноутбуки AirBook 14 в серебристом, розовом, жёлтом и тёмно-синем цветах"
+            >
+          </picture>
+          <h3 class="product-card__title">Ультрабук AirBook 14</h3>
+          <p class="product-card__description">14" IPS, 16 ГБ ОЗУ, 512 ГБ SSD и автономность до 16 часов в алюминиевом корпусе.</p>
+          <p class="product-card__price">64 900 руб.</p>
+          <div class="product-card__actions">
+            <button class="button button--primary" type="button" data-add-cart="1">В корзину</button>
+            <button class="button button--secondary product-card__button" type="button" data-product="Ультрабук AirBook 14">Заказать</button>
+          </div>
         </article>
 
         <article class="product-card product-card--discount">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <h3 class="product-card__title">Товар 2</h3>
-          <p class="product-card__description">Краткое описание учебного товара.</p>
-          <p class="product-card__price">Цена: 1500 руб.</p>
-          <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
-            Заказать
-          </button>
+          <button class="fav-btn" type="button" data-fav-id="2" aria-label="Добавить Наушники Pulse ANC в избранное" aria-pressed="false">♡</button>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/headphones-360.webp 360w, images/headphones-480.webp 480w, images/headphones-690.webp 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            >
+            <img
+              class="product-card__image"
+              src="images/headphones-690.jpg"
+              srcset="images/headphones-360.jpg 360w, images/headphones-480.jpg 480w, images/headphones-690.jpg 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              width="690"
+              height="690"
+              loading="lazy"
+              alt="Полноразмерные беспроводные наушники Pulse ANC в матовом графитовом корпусе"
+            >
+          </picture>
+          <h3 class="product-card__title">Наушники Pulse ANC</h3>
+          <p class="product-card__description">Активное шумоподавление до 42 дБ, 45 часов работы и мягкие амбушюры с памятью формы.</p>
+          <p class="product-card__price">14 900 руб.</p>
+          <div class="product-card__actions">
+            <button class="button button--primary" type="button" data-add-cart="2">В корзину</button>
+            <button class="button button--secondary product-card__button" type="button" data-product="Наушники Pulse ANC">Заказать</button>
+          </div>
+        </article>
+
+        <article class="product-card product-card--new">
+          <span class="product-card__badge product-card__badge--new">Новинка</span>
+          <button class="fav-btn" type="button" data-fav-id="3" aria-label="Добавить Планшет Slate 11 OLED в избранное" aria-pressed="false">♡</button>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/tablet-360.webp 360w, images/tablet-480.webp 480w, images/tablet-690.webp 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            >
+            <img
+              class="product-card__image"
+              src="images/tablet-690.jpg"
+              srcset="images/tablet-360.jpg 360w, images/tablet-480.jpg 480w, images/tablet-690.jpg 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              width="690"
+              height="690"
+              loading="lazy"
+              alt="Тонкий серебристый планшет Slate 11 OLED со стилусом"
+            >
+          </picture>
+          <h3 class="product-card__title">Планшет Slate 11 OLED</h3>
+          <p class="product-card__description">Экран 11" OLED 120 Гц, тонкий алюминиевый корпус и поддержка магнитного стилуса.</p>
+          <p class="product-card__price">38 900 руб.</p>
+          <div class="product-card__actions">
+            <button class="button button--primary" type="button" data-add-cart="3">В корзину</button>
+            <button class="button button--secondary product-card__button" type="button" data-product="Планшет Slate 11 OLED">Заказать</button>
+          </div>
+        </article>
+
+        <article class="product-card product-card--featured">
+          <span class="product-card__badge">Хит</span>
+          <button class="fav-btn" type="button" data-fav-id="4" aria-label="Добавить Клавиатура KeyPro 75% в избранное" aria-pressed="false">♡</button>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/keyboard-360.webp 360w, images/keyboard-480.webp 480w, images/keyboard-690.webp 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            >
+            <img
+              class="product-card__image"
+              src="images/keyboard-690.jpg"
+              srcset="images/keyboard-360.jpg 360w, images/keyboard-480.jpg 480w, images/keyboard-690.jpg 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              width="690"
+              height="690"
+              loading="lazy"
+              alt="Компактная беспроводная механическая клавиатура KeyPro 75% в алюминиевом корпусе"
+            >
+          </picture>
+          <h3 class="product-card__title">Клавиатура KeyPro 75%</h3>
+          <p class="product-card__description">Алюминиевая база, hot-swap переключатели, Bluetooth 5.3 и подключение по USB-C.</p>
+          <p class="product-card__price">9 800 руб.</p>
+          <div class="product-card__actions">
+            <button class="button button--primary" type="button" data-add-cart="4">В корзину</button>
+            <button class="button button--secondary product-card__button" type="button" data-product="Клавиатура KeyPro 75%">Заказать</button>
+          </div>
+        </article>
+
+        <article class="product-card product-card--discount">
+          <span class="product-card__badge product-card__badge--discount">Скидка</span>
+          <button class="fav-btn" type="button" data-fav-id="7" aria-label="Добавить Монитор Vision 27 4K в избранное" aria-pressed="false">♡</button>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/monitor-360.webp 360w, images/monitor-480.webp 480w, images/monitor-690.webp 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            >
+            <img
+              class="product-card__image"
+              src="images/monitor-690.jpg"
+              srcset="images/monitor-360.jpg 360w, images/monitor-480.jpg 480w, images/monitor-690.jpg 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              width="690"
+              height="690"
+              loading="lazy"
+              alt="27-дюймовый 4K IPS монитор Vision с ультратонкими рамками на алюминиевой подставке"
+            >
+          </picture>
+          <h3 class="product-card__title">Монитор Vision 27" 4K</h3>
+          <p class="product-card__description">Матрица IPS 4K UHD, 99% sRGB, порт USB-C с передачей питания 65 Вт.</p>
+          <p class="product-card__price">34 500 руб.</p>
+          <div class="product-card__actions">
+            <button class="button button--primary" type="button" data-add-cart="7">В корзину</button>
+            <button class="button button--secondary product-card__button" type="button" data-product="Монитор Vision 27 4K">Заказать</button>
+          </div>
         </article>
 
         <article class="product-card product-card--out-of-stock">
-          <h3 class="product-card__title">Товар 3</h3>
-          <p class="product-card__description">Краткое описание учебного товара.</p>
-          <p class="product-card__price">Цена: 2000 руб.</p>
-          <button class="button button--primary button--disabled product-card__button" type="button" data-product="Товар 3" disabled>
-            Заказать
-          </button>
+          <button class="fav-btn" type="button" data-fav-id="11" aria-label="Добавить Wi-Fi 6E роутер MeshCore в избранное" aria-pressed="false">♡</button>
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/router-360.webp 360w, images/router-480.webp 480w, images/router-690.webp 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            >
+            <img
+              class="product-card__image"
+              src="images/router-690.jpg"
+              srcset="images/router-360.jpg 360w, images/router-480.jpg 480w, images/router-690.jpg 690w"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              width="690"
+              height="690"
+              loading="lazy"
+              alt="Минималистичный цилиндрический Wi-Fi 6E роутер MeshCore в матовом корпусе"
+            >
+          </picture>
+          <h3 class="product-card__title">Wi-Fi 6E роутер MeshCore</h3>
+          <p class="product-card__description">Трёхдиапазонный Wi-Fi 6E до 5.4 Гбит/с и бесшовное покрытие квартиры до 180 м².</p>
+          <p class="product-card__price">11 900 руб.</p>
+          <div class="product-card__actions">
+            <button class="button button--primary button--disabled product-card__button" type="button" data-product="Wi-Fi 6E роутер MeshCore" disabled>
+              Нет в наличии
+            </button>
+          </div>
         </article>
       </div>
     </section>
@@ -176,19 +377,56 @@
       </div>
     </section>
 
+    <section class="section js-check" aria-labelledby="js-check-title">
+      <h2 class="section__title" id="js-check-title">Проверка JavaScript (ПР №15)</h2>
+      <p class="js-message" aria-live="polite">JavaScript пока не выполнился.</p>
+      <pre class="product-output"></pre>
+    </section>
+
     <aside class="aside-info">
-      <h2 class="aside-info__title">Информация для студентов</h2>
+      <h2 class="aside-info__title">Гарантия и сервисное обслуживание</h2>
       <p class="aside-info__text">
-        На следующих практических занятиях этот проект будет расширяться:
-        появятся формы, модальное окно, дополнительные страницы, Flex/Grid,
-        БЭМ-структура и адаптивная версия сайта.
+        Вся техника в каталоге ShopProject проходит предпродажную проверку и поставляется
+        с официальной гарантией от 12 до 24 месяцев, быстрой доставкой и поддержкой специалистов.
       </p>
     </aside>
+
+    <p class="success-message" id="success-message" role="status" aria-live="polite" hidden>
+      Форма успешно отправлена!
+    </p>
   </main>
 
   <footer class="site-footer" id="contacts">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    <div class="site-footer__inner">
+      <div class="site-footer__col">
+        <a class="site-footer__brand" href="index.html">ShopProject</a>
+        <p class="site-footer__text">Интернет-магазин электроники и аксессуаров с доставкой по всей России.</p>
+        <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Навигация в подвале">
+        <h2 class="site-footer__title">Разделы</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">Главная</a></li>
+          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-footer__link" href="product.html">Карточка товара</a></li>
+          <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
+          <li><a class="site-footer__link" href="order.html">Оформление заявки</a></li>
+          <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Контакты</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
+          <li class="site-footer__text">г. Москва · Ежедневно 09:00–21:00</li>
+        </ul>
+        <a class="button button--primary site-footer__cta" href="order.html">Оформить заявку</a>
+      </div>
+    </div>
+    <a class="scroll-top" href="#"><span aria-hidden="true">↑</span> Наверх</a>
   </footer>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
@@ -204,92 +442,96 @@
       <fieldset class="order-form__fieldset">
         <legend class="order-form__legend">Контактные данные</legend>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-name">
-            Имя <span class="order-form__required" aria-hidden="true">*</span>
-          </label>
-          <input
-            class="order-form__input"
-            id="order-name"
-            name="name"
-            type="text"
-            placeholder="Введите ваше имя"
-            minlength="2"
-            autocomplete="given-name"
-            aria-describedby="order-name-hint"
-            required
-          >
-          <small class="order-form__hint" id="order-name-hint">Минимум 2 символа</small>
-        </div>
+        <div class="order-form__grid">
+          <div class="order-form__field">
+            <label class="order-form__label" for="order-name">
+              Имя <span class="order-form__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="order-form__input"
+              id="order-name"
+              name="name"
+              type="text"
+              placeholder="Введите ваше имя"
+              minlength="2"
+              autocomplete="given-name"
+              aria-describedby="order-name-hint"
+              required
+            >
+            <small class="order-form__hint" id="order-name-hint">Минимум 2 символа</small>
+          </div>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-email">
-            E-mail <span class="order-form__required" aria-hidden="true">*</span>
-          </label>
-          <input
-            class="order-form__input"
-            id="order-email"
-            name="email"
-            type="email"
-            placeholder="example@mail.ru"
-            autocomplete="email"
-            required
-          >
-        </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="order-email">
+              E-mail <span class="order-form__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="order-form__input"
+              id="order-email"
+              name="email"
+              type="email"
+              placeholder="example@mail.ru"
+              autocomplete="email"
+              required
+            >
+          </div>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-phone">
-            Телефон <span class="order-form__required" aria-hidden="true">*</span>
-          </label>
-          <input
-            class="order-form__input"
-            id="order-phone"
-            name="phone"
-            type="tel"
-            inputmode="tel"
-            placeholder="+7 (900) 000-00-00"
-            pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
-            aria-describedby="order-phone-hint"
-            required
-          >
-          <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+          <div class="order-form__field order-form__field--wide">
+            <label class="order-form__label" for="order-phone">
+              Телефон <span class="order-form__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="order-form__input"
+              id="order-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              placeholder="+7 (900) 000-00-00"
+              pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+              aria-describedby="order-phone-hint"
+              required
+            >
+            <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+          </div>
         </div>
       </fieldset>
 
       <fieldset class="order-form__fieldset">
         <legend class="order-form__legend">Детали заявки</legend>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-date">Дата связи</label>
-          <input
-            class="order-form__input"
-            id="order-date"
-            name="date"
-            type="date"
-          >
-        </div>
+        <div class="order-form__grid">
+          <div class="order-form__field">
+            <label class="order-form__label" for="order-date">Дата связи</label>
+            <input
+              class="order-form__input"
+              id="order-date"
+              name="date"
+              type="date"
+            >
+          </div>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-topic">
-            Тема заявки <span class="order-form__required" aria-hidden="true">*</span>
-          </label>
-          <select class="order-form__select" id="order-topic" name="topic" required>
-            <option value="">Выберите тему</option>
-            <option value="product">Заказ товара</option>
-            <option value="consultation">Консультация</option>
-            <option value="delivery">Доставка</option>
-          </select>
-        </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="order-topic">
+              Тема заявки <span class="order-form__required" aria-hidden="true">*</span>
+            </label>
+            <select class="order-form__select" id="order-topic" name="topic" required>
+              <option value="">Выберите тему</option>
+              <option value="product">Заказ товара</option>
+              <option value="consultation">Консультация</option>
+              <option value="delivery">Доставка</option>
+            </select>
+          </div>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-comment">Комментарий</label>
-          <textarea
-            class="order-form__textarea"
-            id="order-comment"
-            name="comment"
-            rows="4"
-            placeholder="Укажите дополнительную информацию"
-          ></textarea>
+          <div class="order-form__field order-form__field--wide">
+            <label class="order-form__label" for="order-comment">Комментарий</label>
+            <textarea
+              class="order-form__textarea"
+              id="order-comment"
+              name="comment"
+              rows="4"
+              placeholder="Укажите дополнительную информацию"
+            ></textarea>
+          </div>
         </div>
       </fieldset>
 
@@ -312,12 +554,6 @@
       </div>
     </form>
   </dialog>
-
-  <p class="success-message" id="success-message" role="status" aria-live="polite" hidden>
-    Форма успешно отправлена!
-  </p>
-
-  <a class="scroll-top" href="#">↑ Наверх</a>
 
 </body>
 </html>

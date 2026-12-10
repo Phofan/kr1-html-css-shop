@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Адаптивные стили и доступность проекта ShopProject (ПР №12–15 / КР №3–4)
+   Подход: Mobile First — базовые правила для мобильного экрана (360px+),
+   расширение раскладок через медиазапросы min-width.
+   ========================================================================== */
+
+/* 1. Базовая адаптивность и responsive images */
+img,
+picture,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+picture {
+  display: block;
+}
+
+body {
+  overflow-x: clip;
+}
+
+main {
+  padding: var(--space-md);
+}
+
+/* 2. Ссылка пропуска к основному содержимому и видимый фокус (A11y) */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -120px;
+  z-index: 1000;
+  padding: 10px 16px;
+  color: var(--color-on-dark);
+  background-color: var(--color-dark);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* 3. Шапка и навигация: на мобильном статическая шапка и вертикальный список */
+.site-header {
+  position: static;
+}
+
+.site-header__inner {
+  padding: 14px var(--space-md);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.site-nav__list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 10px 12px;
+}
+
+/* 4. Hero-блок и секции */
+.hero {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  grid-template-columns: 1fr;
+}
+
+.hero__title {
+  font-size: clamp(26px, 6.2vw, 42px);
+}
+
+.section {
+  margin-bottom: var(--space-lg);
+}
+
+.section__title {
+  font-size: clamp(22px, 4.5vw, 30px);
+  line-height: 1.22;
+}
+
+/* 5. Сетки преимуществ, товаров, отзывов и контактов (Mobile First) */
+.advantages-list {
+  grid-template-columns: 1fr;
+}
+
+.products-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.reviews {
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.contacts-list {
+  grid-template-columns: 1fr;
+}
+
+/* 6. Страница каталога: на мобильном фильтр сверху, затем товары */
+.catalog-layout {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-lg);
+}
+
+.catalog-filters {
+  position: static;
+  top: auto;
+}
+
+.filters-form__input {
+  min-height: 44px;
+}
+
+/* 7. Адаптивные формы (order.html и модальное окно) */
+.order-form {
+  padding: 16px;
+}
+
+.order-form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.order-form__grid .order-form__field {
+  margin-bottom: 0;
+}
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  min-height: 44px;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.order-form__actions .button {
+  min-height: 44px;
+}
+
+/* 8. Адаптивные таблицы (product.html) */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+.product-table--comparison {
+  min-width: 560px;
+}
+
+/* Карточное представление таблицы характеристик на узком мобильном экране */
+@media (max-width: 639px) {
+  .product-table--specs {
+    border: none;
+    background-color: transparent;
+  }
+
+  .product-table--specs thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .product-table--specs,
+  .product-table--specs tbody,
+  .product-table--specs tfoot,
+  .product-table--specs tr,
+  .product-table--specs th,
+  .product-table--specs td {
+    display: block;
+    width: 100%;
+  }
+
+  .product-table--specs tbody tr,
+  .product-table--specs tfoot tr {
+    margin-bottom: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--color-card);
+  }
+
+  .product-table--specs th,
+  .product-table--specs td {
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: 10px 14px;
+  }
+
+  .product-table--specs tr > :last-child {
+    border-bottom: none;
+  }
+
+  .product-table--specs td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+}
+
+/* 9. Модальное окно и кнопка «Наверх» */
+.order-dialog {
+  width: min(100% - 32px, 580px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px;
+}
+
+.scroll-top {
+  right: 16px;
+  bottom: 16px;
+}
+
+/* 10. Учебный диагностический блок JavaScript (ПР №15) в едином стиле */
+.js-check {
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.js-message {
+  margin: 0 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.js-message::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  flex-shrink: 0;
+}
+
+.product-output {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-on-dark);
+  background-color: var(--color-dark);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Медиазапросы (Mobile First: min-width)
+   ========================================================================== */
+
+@media (min-width: 480px) {
+  .order-form__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+@media (min-width: 640px) {
+  .advantages-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contacts-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  main {
+    padding: var(--space-lg);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .site-header__inner {
+    padding: 14px var(--space-lg);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .site-nav__link {
+    display: inline-block;
+    padding: 7px 12px;
+  }
+
+  .hero {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-xl);
+  }
+
+  .section {
+    margin-bottom: var(--space-xl);
+  }
+
+  .product-card--detail {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: center;
+    padding: 28px;
+  }
+
+  .order-form {
+    padding: 28px;
+  }
+
+  .order-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .order-dialog {
+    padding: 28px;
+  }
+
+  .scroll-top {
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: var(--space-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .advantages-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .catalog-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 88px;
+  }
+
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .cart-summary {
+    position: sticky;
+    top: 88px;
+  }
+}

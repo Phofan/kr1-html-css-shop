@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Подробная карточка товара учебного интернет-магазина.">
   <title>Карточка товара — Учебный интернет-магазин</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('shopproject-theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
@@ -21,7 +34,7 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="product.html">Товар</a>
+            <a class="site-nav__link site-nav__link--active" href="product.html" aria-current="page">Товар</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="order.html">Заявка</a>
@@ -38,137 +51,172 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__cart" href="cart.html">
+              Корзина <span class="cart-badge" id="header-cart-count">0</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему" title="Включить тёмную тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <a class="breadcrumbs__link breadcrumbs__current" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current">Ноутбук</span>
+      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current" aria-current="page">Ультрабук AirBook 14</span>
     </nav>
 
     <section class="section">
-      <article class="product-card product-card--featured">
+      <article class="product-card product-card--featured product-card--detail">
         <span class="product-card__badge">Хит</span>
-        <img class="product-card__image" src="images/laptop.png" alt="Ноутбук">
-        <h1 class="product-card__title">Ноутбук</h1>
-        <p class="product-card__description">
-          Подробное описание учебного товара. Данный товар демонстрирует
-          оформление отдельной страницы карточки товара с характеристиками и кнопкой перехода к заявке.
-        </p>
-        <p class="product-card__price">Цена: 1000 руб.</p>
-        <a class="button button--primary product-card__button" href="order.html">
-          Оформить заявку
-        </a>
+        <picture>
+          <source
+            type="image/webp"
+            srcset="images/laptop-360.webp 360w, images/laptop-480.webp 480w, images/laptop-690.webp 690w"
+            sizes="(max-width: 639px) 100vw, 420px"
+          >
+          <img
+            class="product-card__image"
+            src="images/laptop-690.jpg"
+            srcset="images/laptop-360.jpg 360w, images/laptop-480.jpg 480w, images/laptop-690.jpg 690w"
+            sizes="(max-width: 639px) 100vw, 420px"
+            width="690"
+            height="720"
+            decoding="async"
+            alt="Ультратонкие ноутбуки ShopProject в серебристом, розовом, жёлтом и тёмно-синем цветах"
+          >
+        </picture>
+        <div class="product-card__body">
+          <h1 class="product-card__title">Ультрабук AirBook 14</h1>
+          <p class="product-card__description">
+            Лёгкий алюминиевый ультрабук с 14-дюймовым IPS-дисплеем, автономностью до 16 часов
+            и быстрым NVMe-накопителем на 512 ГБ для учёбы, разработки и работы в дороге.
+          </p>
+          <p class="product-card__price">64 900 руб.</p>
+          <div class="product-card__actions">
+            <button class="button button--primary" type="button" data-add-cart="1">В корзину</button>
+            <a class="button button--secondary" href="order.html">Оформить заявку</a>
+          </div>
+        </div>
       </article>
     </section>
 
     <section class="section">
       <h2 class="section__title">Характеристики</h2>
 
-      <table class="product-table">
-        <caption>Подробные технические характеристики товара</caption>
-        <thead>
-          <tr>
-            <th scope="col">Параметр</th>
-            <th scope="col">Значение</th>
-            <th scope="col">Примечание</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Артикул</td>
-            <td>SP-2026-001</td>
-            <td>Базовая серия</td>
-          </tr>
-          <tr>
-            <td>Категория</td>
-            <td>Учебный товар</td>
-            <td>Хит продаж</td>
-          </tr>
-          <tr>
-            <td>Производитель</td>
-            <td>ShopProject Lab</td>
-            <td>Россия</td>
-          </tr>
-          <tr>
-            <td>Материал корпуса</td>
-            <td>Ударопрочный пластик и алюминий</td>
-            <td>Износостойкое покрытие</td>
-          </tr>
-          <tr>
-            <td>Вес и габариты</td>
-            <td>1.2 кг / 240 × 160 × 45 мм</td>
-            <td>В упаковке — 1.4 кг</td>
-          </tr>
-          <tr>
-            <td>Комплектация</td>
-            <td>Основное устройство, кабель, документация</td>
-            <td>Полный комплект</td>
-          </tr>
-          <tr>
-            <td>Цена</td>
-            <td>1000 руб.</td>
-            <td>НДС включён</td>
-          </tr>
-          <tr>
-            <td>Наличие</td>
-            <td>В наличии</td>
-            <td>Отгрузка в день заказа</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <td colspan="2">Официальная гарантия и сервисное обслуживание</td>
-            <td>12 месяцев</td>
-          </tr>
-        </tfoot>
-      </table>
+      <div class="table-wrapper">
+        <table class="product-table product-table--specs">
+          <caption>Подробные технические характеристики товара</caption>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Значение</th>
+              <th scope="col">Примечание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Артикул</th>
+              <td data-label="Значение">SP-2026-001</td>
+              <td data-label="Примечание">Серия AirBook</td>
+            </tr>
+            <tr>
+              <th scope="row">Категория</th>
+              <td data-label="Значение">Ноутбуки и ультрабуки</td>
+              <td data-label="Примечание">Хит продаж</td>
+            </tr>
+            <tr>
+              <th scope="row">Конфигурация</th>
+              <td data-label="Значение">16 ГБ ОЗУ / 512 ГБ NVMe SSD</td>
+              <td data-label="Примечание">Быстрая зарядка USB-C 65 Вт</td>
+            </tr>
+            <tr>
+              <th scope="row">Материал корпуса</th>
+              <td data-label="Значение">Анодированный алюминий</td>
+              <td data-label="Примечание">4 цвета на выбор</td>
+            </tr>
+            <tr>
+              <th scope="row">Вес и габариты</th>
+              <td data-label="Значение">1.24 кг / 312 × 221 × 14.5 мм</td>
+              <td data-label="Примечание">В упаковке — 1.6 кг</td>
+            </tr>
+            <tr>
+              <th scope="row">Комплектация</th>
+              <td data-label="Значение">Ультрабук, адаптер USB-C, кабель, документация</td>
+              <td data-label="Примечание">Полный комплект</td>
+            </tr>
+            <tr>
+              <th scope="row">Цена</th>
+              <td data-label="Значение">64 900 руб.</td>
+              <td data-label="Примечание">Скидка 10% при онлайн-заказе</td>
+            </tr>
+            <tr>
+              <th scope="row">Наличие</th>
+              <td data-label="Значение">В наличии</td>
+              <td data-label="Примечание">Отгрузка в день заказа</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="2">Официальная гарантия и сервисное обслуживание</th>
+              <td data-label="Срок">12 месяцев</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </section>
 
     <section class="section">
       <h2 class="section__title">Сравнение тарифов и комплектаций</h2>
 
-      <table class="product-table product-table--comparison">
-        <caption>Сравнение вариантов поставки товара</caption>
-        <thead>
-          <tr>
-            <th scope="col">Параметр</th>
-            <th scope="col">Базовый</th>
-            <th scope="col">Стандарт</th>
-            <th scope="col">Премиум</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Стоимость</td>
-            <td>1000 руб.</td>
-            <td>1500 руб.</td>
-            <td>2200 руб.</td>
-          </tr>
-          <tr>
-            <td>Срок гарантии</td>
-            <td>12 месяцев</td>
-            <td>18 месяцев</td>
-            <td>24 месяца</td>
-          </tr>
-          <tr>
-            <td>Доставка</td>
-            <td>Самовывоз</td>
-            <td>Пункт выдачи</td>
-            <td>Курьером до двери</td>
-          </tr>
-          <tr>
-            <td>Приоритетная поддержка</td>
-            <td>Базовая (e-mail)</td>
-            <td>Расширенная (чат + телефон)</td>
-            <td>Персональный менеджер 24/7</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrapper">
+        <table class="product-table product-table--comparison">
+          <caption>Сравнение вариантов поставки товара</caption>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Базовый</th>
+              <th scope="col">Стандарт</th>
+              <th scope="col">Премиум</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Стоимость</th>
+              <td>64 900 руб.</td>
+              <td>74 900 руб.</td>
+              <td>89 900 руб.</td>
+            </tr>
+            <tr>
+              <th scope="row">Срок гарантии</th>
+              <td>12 месяцев</td>
+              <td>18 месяцев</td>
+              <td>24 месяца</td>
+            </tr>
+            <tr>
+              <th scope="row">Доставка</th>
+              <td>Самовывоз</td>
+              <td>Пункт выдачи</td>
+              <td>Курьером до двери</td>
+            </tr>
+            <tr>
+              <th scope="row">Приоритетная поддержка</th>
+              <td>Базовая (e-mail)</td>
+              <td>Расширенная (чат + телефон)</td>
+              <td>Персональный менеджер 24/7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="section" id="product-reviews">
@@ -212,10 +260,36 @@
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
+    <div class="site-footer__inner">
+      <div class="site-footer__col">
+        <a class="site-footer__brand" href="index.html">ShopProject</a>
+        <p class="site-footer__text">Интернет-магазин электроники и аксессуаров с доставкой по всей России.</p>
+        <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
+      </div>
 
-  <a class="scroll-top" href="#">↑ Наверх</a>
+      <nav class="site-footer__col" aria-label="Навигация в подвале">
+        <h2 class="site-footer__title">Разделы</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">Главная</a></li>
+          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-footer__link" href="product.html">Карточка товара</a></li>
+          <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
+          <li><a class="site-footer__link" href="order.html">Оформление заявки</a></li>
+          <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Контакты</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
+          <li class="site-footer__text">г. Москва · Ежедневно 09:00–21:00</li>
+        </ul>
+        <a class="button button--primary site-footer__cta" href="order.html">Оформить заявку</a>
+      </div>
+    </div>
+    <a class="scroll-top" href="#"><span aria-hidden="true">↑</span> Наверх</a>
+  </footer>
 </body>
 </html>

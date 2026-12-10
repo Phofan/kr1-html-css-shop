@@ -5,9 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Форма оформления заявки в учебном интернет-магазине.">
   <title>Оформление заявки — Учебный интернет-магазин</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('shopproject-theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
@@ -24,7 +38,7 @@
             <a class="site-nav__link" href="product.html">Товар</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="order.html">Заявка</a>
+            <a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
@@ -38,15 +52,27 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__cart" href="cart.html">
+              Корзина <span class="cart-badge" id="header-cart-count">0</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему" title="Включить тёмную тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Оформление заявки</span>
+      <span class="breadcrumbs__current" aria-current="page">Оформление заявки</span>
     </nav>
 
     <section class="section">
@@ -55,7 +81,9 @@
         Заполните форму ниже, чтобы оформить заказ товара или оставить заявку на консультацию.
       </p>
 
-      <form class="order-form" action="#" method="post" aria-describedby="page-order-note">
+      <p class="success-message" id="page-success-message" role="status" aria-live="polite" hidden></p>
+
+      <form class="order-form" id="page-order-form" data-success-target="page-success-message" action="#" method="post" aria-describedby="page-order-note" novalidate>
         <p class="order-form__note" id="page-order-note">
           Поля, отмеченные <span class="order-form__required" aria-hidden="true">*</span>, обязательны для заполнения.
         </p>
@@ -63,85 +91,91 @@
         <fieldset class="order-form__fieldset">
           <legend class="order-form__legend">Контактные данные</legend>
 
-          <div class="order-form__field">
-            <label class="order-form__label" for="page-order-name">
-              Имя <span class="order-form__required" aria-hidden="true">*</span>
-            </label>
-            <input
-              class="order-form__input"
-              id="page-order-name"
-              name="name"
-              type="text"
-              placeholder="Введите ваше имя"
-              minlength="2"
-              autocomplete="given-name"
-              aria-describedby="page-order-name-hint"
-              required
-            >
-            <small class="order-form__hint" id="page-order-name-hint">Минимум 2 символа</small>
-          </div>
+          <div class="order-form__grid">
+            <div class="order-form__field">
+              <label class="order-form__label" for="page-order-name">
+                Имя <span class="order-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="order-form__input"
+                id="page-order-name"
+                name="name"
+                type="text"
+                placeholder="Введите ваше имя"
+                minlength="2"
+                autocomplete="given-name"
+                aria-describedby="page-order-name-hint"
+                required
+              >
+              <small class="order-form__hint" id="page-order-name-hint">Минимум 2 символа</small>
+            </div>
 
-          <div class="order-form__field">
-            <label class="order-form__label" for="page-order-email">
-              E-mail <span class="order-form__required" aria-hidden="true">*</span>
-            </label>
-            <input
-              class="order-form__input"
-              id="page-order-email"
-              name="email"
-              type="email"
-              placeholder="example@mail.ru"
-              autocomplete="email"
-              aria-describedby="page-order-email-hint"
-              required
-            >
-            <small class="order-form__hint" id="page-order-email-hint">На этот адрес придёт подтверждение заявки</small>
-          </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="page-order-email">
+                E-mail <span class="order-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="order-form__input"
+                id="page-order-email"
+                name="email"
+                type="email"
+                placeholder="example@mail.ru"
+                autocomplete="email"
+                aria-describedby="page-order-email-hint"
+                required
+              >
+              <small class="order-form__hint" id="page-order-email-hint">На этот адрес придёт подтверждение заявки</small>
+            </div>
 
-          <div class="order-form__field">
-            <label class="order-form__label" for="page-order-phone">
-              Телефон <span class="order-form__required" aria-hidden="true">*</span>
-            </label>
-            <input
-              class="order-form__input"
-              id="page-order-phone"
-              name="phone"
-              type="tel"
-              inputmode="tel"
-              placeholder="+7 (900) 000-00-00"
-              pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
-              aria-describedby="page-order-phone-hint"
-              required
-            >
-            <small class="order-form__hint" id="page-order-phone-hint">Формат: +7 (900) 000-00-00</small>
+            <div class="order-form__field order-form__field--wide">
+              <label class="order-form__label" for="page-order-phone">
+                Телефон <span class="order-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="order-form__input"
+                id="page-order-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="+7 (900) 000-00-00"
+                pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+                aria-describedby="page-order-phone-hint"
+                required
+              >
+              <small class="order-form__hint" id="page-order-phone-hint">Формат: +7 (900) 000-00-00</small>
+            </div>
           </div>
         </fieldset>
 
         <fieldset class="order-form__fieldset">
           <legend class="order-form__legend">Параметры заказа</legend>
 
-          <div class="order-form__field">
-            <label class="order-form__label" for="page-order-topic">
-              Тема заявки <span class="order-form__required" aria-hidden="true">*</span>
-            </label>
-            <select class="order-form__select" id="page-order-topic" name="topic" required>
-              <option value="">Выберите тему</option>
-              <option value="product1">Заказ: Товар 1</option>
-              <option value="product2">Заказ: Товар 2</option>
-              <option value="product3">Заказ: Товар 3</option>
-              <option value="consultation">Консультация</option>
-            </select>
-          </div>
+          <div class="order-form__grid">
+            <div class="order-form__field order-form__field--wide">
+              <label class="order-form__label" for="page-order-topic">
+                Тема заявки <span class="order-form__required" aria-hidden="true">*</span>
+              </label>
+              <select class="order-form__select" id="page-order-topic" name="topic" required>
+                <option value="">Выберите тему</option>
+                <option value="laptop">Заказ: Ультрабук AirBook 14</option>
+                <option value="headphones">Заказ: Наушники Pulse ANC</option>
+                <option value="tablet">Заказ: Планшет Slate 11 OLED</option>
+                <option value="keyboard">Заказ: Клавиатура KeyPro 75%</option>
+                <option value="monitor">Заказ: Монитор Vision 27" 4K</option>
+                <option value="consultation">Консультация по подбору</option>
+              </select>
+            </div>
 
-          <div class="order-form__field">
-            <label class="order-form__label" for="page-order-comment">Комментарий</label>
-            <textarea
-              class="order-form__textarea"
-              id="page-order-comment"
-              name="comment"
-              rows="4"
-              placeholder="Укажите дополнительную информацию"
-            ></textarea>
+            <div class="order-form__field order-form__field--wide">
+              <label class="order-form__label" for="page-order-comment">Комментарий</label>
+              <textarea
+                class="order-form__textarea"
+                id="page-order-comment"
+                name="comment"
+                rows="4"
+                placeholder="Укажите дополнительную информацию"
+              ></textarea>
+            </div>
           </div>
         </fieldset>
 
@@ -167,10 +201,36 @@
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
+    <div class="site-footer__inner">
+      <div class="site-footer__col">
+        <a class="site-footer__brand" href="index.html">ShopProject</a>
+        <p class="site-footer__text">Интернет-магазин электроники и аксессуаров с доставкой по всей России.</p>
+        <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
+      </div>
 
-  <a class="scroll-top" href="#">↑ Наверх</a>
+      <nav class="site-footer__col" aria-label="Навигация в подвале">
+        <h2 class="site-footer__title">Разделы</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">Главная</a></li>
+          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-footer__link" href="product.html">Карточка товара</a></li>
+          <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
+          <li><a class="site-footer__link" href="order.html">Оформление заявки</a></li>
+          <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Контакты</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
+          <li class="site-footer__text">г. Москва · Ежедневно 09:00–21:00</li>
+        </ul>
+        <a class="button button--primary site-footer__cta" href="order.html">Оформить заявку</a>
+      </div>
+    </div>
+    <a class="scroll-top" href="#"><span aria-hidden="true">↑</span> Наверх</a>
+  </footer>
 </body>
 </html>
