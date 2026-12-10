@@ -189,6 +189,7 @@ function initProductDetailPage() {
   const imgEl = detailCard.querySelector('.product-card__image');
   const sourceEl = detailCard.querySelector('picture source');
   const addBtn = detailCard.querySelector('[data-add-cart]');
+  const compareBtn = detailCard.querySelector('[data-compare-id]');
 
   if (breadcrumb) breadcrumb.textContent = item.title;
   if (titleEl) titleEl.textContent = item.title;
@@ -204,6 +205,9 @@ function initProductDetailPage() {
   }
   if (addBtn) {
     addBtn.setAttribute('data-add-cart', String(item.id));
+  }
+  if (compareBtn) {
+    compareBtn.setAttribute('data-compare-id', String(item.id));
   }
 }
 
@@ -272,6 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof initFormValidation === 'function') initFormValidation();
   initFavorites();
   if (typeof initHeaderFavoritesDrawer === 'function') initHeaderFavoritesDrawer();
+  if (typeof initCompareWidget === 'function') initCompareWidget();
+  if (typeof initReviewWizards === 'function') initReviewWizards();
   if (typeof initChatWidget === 'function') initChatWidget();
   if (typeof initAccountPage === 'function') initAccountPage();
 });

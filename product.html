@@ -48,6 +48,11 @@
           <span class="sr-only">Избранное: </span>
           <span class="icon-badge" id="header-fav-count">0</span>
         </button>
+        <button class="icon-btn" id="header-compare-btn" type="button" title="Сравнение товаров">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          <span class="sr-only">Сравнение товаров: </span>
+          <span class="icon-badge" id="header-compare-count">0</span>
+        </button>
         <a class="icon-btn" href="cart.html" title="Корзина">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           <span class="sr-only">Корзина: </span>
@@ -96,6 +101,7 @@
           <p class="product-card__price">64 900 руб.</p>
           <div class="product-card__actions">
             <button class="button button--primary" type="button" data-add-cart="1">В корзину</button>
+            <button class="button button--secondary" type="button" data-compare-id="1" aria-pressed="false">В сравнение</button>
             <a class="button button--secondary" href="order.html">Оформить заявку</a>
           </div>
         </div>
@@ -212,9 +218,17 @@
     </section>
 
     <section class="section" id="product-reviews">
-      <h2 class="section__title">Отзывы о товаре</h2>
+      <div class="reviews-head">
+        <div>
+          <h2 class="section__title">Отзывы о товаре</h2>
+          <p class="reviews-summary" data-review-summary="product">Средняя оценка: 4.7 ★ · 3 отзыва</p>
+        </div>
+        <button class="button button--primary" type="button" data-open-review-wizard="product">Написать отзыв</button>
+      </div>
 
-      <div class="reviews">
+      <div class="review-wizard" data-review-wizard="product" hidden></div>
+
+      <div class="reviews" data-reviews-list="product">
         <article class="review-card">
           <div class="review-card__header">
             <h3 class="review-card__author">Игорь Петров</h3>

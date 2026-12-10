@@ -4,13 +4,13 @@ function buildResponsivePicture(item) {
   const source = document.createElement('source');
   source.type = 'image/webp';
   source.srcset = `images/${item.image}-360.webp 360w, images/${item.image}-480.webp 480w, images/${item.image}-690.webp 690w`;
-  source.sizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw';
+  source.sizes = '(max-width: 1023px) 50vw, 33vw';
 
   const img = document.createElement('img');
   img.className = 'product-card__image';
   img.src = `images/${item.image}-690.jpg`;
   img.srcset = `images/${item.image}-360.jpg 360w, images/${item.image}-480.jpg 480w, images/${item.image}-690.jpg 690w`;
-  img.sizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw';
+  img.sizes = '(max-width: 1023px) 50vw, 33vw';
   img.width = 690;
   img.height = item.imageHeight || 690;
   img.loading = 'lazy';
@@ -47,6 +47,18 @@ function createCatalogCard(item) {
   favBtn.classList.toggle('fav-btn--active', isFav);
   favBtn.textContent = isFav ? '♥' : '♡';
   card.appendChild(favBtn);
+
+  const cmpBtn = document.createElement('button');
+  cmpBtn.type = 'button';
+  cmpBtn.className = 'compare-btn';
+  cmpBtn.setAttribute('data-compare-id', String(item.id));
+  const isCmp = typeof isInCompare === 'function' && isInCompare(item.id);
+  cmpBtn.setAttribute('aria-pressed', String(isCmp));
+  cmpBtn.setAttribute('aria-label', isCmp ? `Убрать ${item.title} из сравнения` : `Добавить ${item.title} к сравнению`);
+  cmpBtn.setAttribute('title', isCmp ? 'Убрать из сравнения' : 'Сравнить');
+  cmpBtn.classList.toggle('compare-btn--active', isCmp);
+  cmpBtn.textContent = isCmp ? '✓' : '⇄';
+  card.appendChild(cmpBtn);
 
   card.appendChild(buildResponsivePicture(item));
 

@@ -51,6 +51,11 @@
           <span class="sr-only">Избранное: </span>
           <span class="icon-badge" id="header-fav-count">0</span>
         </button>
+        <button class="icon-btn" id="header-compare-btn" type="button" title="Сравнение товаров">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          <span class="sr-only">Сравнение товаров: </span>
+          <span class="icon-badge" id="header-compare-count">0</span>
+        </button>
         <a class="icon-btn" href="cart.html" title="Корзина">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           <span class="sr-only">Корзина: </span>
@@ -123,6 +128,7 @@
         <article class="product-card product-card--featured">
           <span class="product-card__badge">Хит</span>
           <button class="fav-btn" type="button" data-fav-id="1" aria-label="Добавить Ультрабук AirBook 14 в избранное" aria-pressed="false">♡</button>
+          <button class="compare-btn" type="button" data-compare-id="1" aria-label="Добавить Ультрабук AirBook 14 к сравнению" aria-pressed="false" title="Сравнить">⇄</button>
           <picture>
             <source
               type="image/webp"
@@ -152,6 +158,7 @@
         <article class="product-card product-card--discount">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
           <button class="fav-btn" type="button" data-fav-id="2" aria-label="Добавить Наушники Pulse ANC в избранное" aria-pressed="false">♡</button>
+          <button class="compare-btn" type="button" data-compare-id="2" aria-label="Добавить Наушники Pulse ANC к сравнению" aria-pressed="false" title="Сравнить">⇄</button>
           <picture>
             <source
               type="image/webp"
@@ -181,6 +188,7 @@
         <article class="product-card product-card--new">
           <span class="product-card__badge product-card__badge--new">Новинка</span>
           <button class="fav-btn" type="button" data-fav-id="3" aria-label="Добавить Планшет Slate 11 OLED в избранное" aria-pressed="false">♡</button>
+          <button class="compare-btn" type="button" data-compare-id="3" aria-label="Добавить Планшет Slate 11 OLED к сравнению" aria-pressed="false" title="Сравнить">⇄</button>
           <picture>
             <source
               type="image/webp"
@@ -210,6 +218,7 @@
         <article class="product-card product-card--featured">
           <span class="product-card__badge">Хит</span>
           <button class="fav-btn" type="button" data-fav-id="4" aria-label="Добавить Клавиатура KeyPro 75% в избранное" aria-pressed="false">♡</button>
+          <button class="compare-btn" type="button" data-compare-id="4" aria-label="Добавить Клавиатура KeyPro 75% к сравнению" aria-pressed="false" title="Сравнить">⇄</button>
           <picture>
             <source
               type="image/webp"
@@ -239,6 +248,7 @@
         <article class="product-card product-card--discount">
           <span class="product-card__badge product-card__badge--discount">Скидка</span>
           <button class="fav-btn" type="button" data-fav-id="7" aria-label="Добавить Монитор Vision 27 4K в избранное" aria-pressed="false">♡</button>
+          <button class="compare-btn" type="button" data-compare-id="7" aria-label="Добавить Монитор Vision 27 4K к сравнению" aria-pressed="false" title="Сравнить">⇄</button>
           <picture>
             <source
               type="image/webp"
@@ -267,6 +277,7 @@
 
         <article class="product-card product-card--out-of-stock">
           <button class="fav-btn" type="button" data-fav-id="11" aria-label="Добавить Wi-Fi 6E роутер MeshCore в избранное" aria-pressed="false">♡</button>
+          <button class="compare-btn" type="button" data-compare-id="11" aria-label="Добавить Wi-Fi 6E роутер MeshCore к сравнению" aria-pressed="false" title="Сравнить">⇄</button>
           <picture>
             <source
               type="image/webp"
@@ -297,9 +308,17 @@
     </section>
 
     <section class="section" id="reviews">
-      <h2 class="section__title">Отзывы покупателей</h2>
+      <div class="reviews-head">
+        <div>
+          <h2 class="section__title">Отзывы покупателей</h2>
+          <p class="reviews-summary" data-review-summary="shop">Средняя оценка: 4.7 ★ · 3 отзыва</p>
+        </div>
+        <button class="button button--primary" type="button" data-open-review-wizard="shop">Написать отзыв</button>
+      </div>
 
-      <div class="reviews">
+      <div class="review-wizard" data-review-wizard="shop" hidden></div>
+
+      <div class="reviews" data-reviews-list="shop">
         <article class="review-card">
           <div class="review-card__header">
             <h3 class="review-card__author">Алексей Смирнов</h3>
@@ -317,7 +336,7 @@
             <span class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</span>
           </div>
           <p class="review-card__text">
-            Заказывала Товар 1 по акции. Качество полностью соответствует описанию и таблице характеристик.
+            Заказывала Ультрабук AirBook 14 по акции. Качество полностью соответствует описанию и таблице характеристик.
           </p>
           <time class="review-card__date" datetime="2026-10-12">12 октября 2026</time>
         </article>
