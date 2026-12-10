@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет покупателя интернет-магазина techmirea: профиль, заказы и избранное.">
+  <title>Личный кабинет — techmirea</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('shopproject-theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/widgets.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor" stroke="none"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+        <span>techmirea</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему" title="Включить тёмную тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="header-fav-btn" type="button" title="Избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="sr-only">Избранное: </span>
+          <span class="icon-badge" id="header-fav-count">0</span>
+        </button>
+        <a class="icon-btn" href="cart.html" title="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="sr-only">Корзина: </span>
+          <span class="icon-badge" id="header-cart-count">0</span>
+        </a>
+        <a class="icon-btn icon-btn--active" href="account.html" aria-label="Личный кабинет" aria-current="page" title="Личный кабинет">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Личный кабинет</span>
+    </nav>
+
+    <section class="section">
+      <h1 class="section__title">Личный кабинет</h1>
+      <p class="section__description">
+        Управляйте контактными данными, отслеживайте историю заказов и просматривайте избранные товары techmirea.
+      </p>
+    </section>
+
+    <section class="section account-login" id="account-login-section">
+      <form class="order-form" id="account-login-form" action="#">
+        <h2 class="account-card__title">Вход в профиль</h2>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-name">Имя и фамилия</label>
+          <input class="order-form__input" id="login-name" type="text" placeholder="Матвей Серебрянников" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-email">E-mail</label>
+          <input class="order-form__input" id="login-email" type="email" placeholder="matvei@techmirea.ru" required>
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--primary" type="submit">Войти</button>
+          <button class="button button--secondary" type="button" id="account-demo-btn">Демо-вход</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="account-dashboard" hidden>
+      <div class="account-header">
+        <div class="account-header__user">
+          <span class="account-avatar" id="account-avatar" aria-hidden="true">МС</span>
+          <div>
+            <h2 class="account-header__name" id="account-display-name">Покупатель</h2>
+            <p class="account-header__email" id="account-display-email">client@techmirea.ru</p>
+          </div>
+        </div>
+        <button class="button button--secondary" type="button" id="account-logout-btn">Выйти</button>
+      </div>
+
+      <div class="stats-grid section">
+        <article class="stat-card">
+          <p class="stat-card__value" id="account-orders-stat">2</p>
+          <p class="stat-card__label">Оформленных заказов</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__value" id="account-fav-stat">0 шт.</p>
+          <p class="stat-card__label">Товаров в избранном</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__value" id="account-cart-stat">0 шт.</p>
+          <p class="stat-card__label">Товаров в корзине</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__value">10%</p>
+          <p class="stat-card__label">Персональная скидка клиента</p>
+        </article>
+      </div>
+
+      <div class="account-grid">
+        <article class="account-card">
+          <h3 class="account-card__title">История заказов</h3>
+          <div class="account-orders-list" id="account-orders-list"></div>
+        </article>
+
+        <article class="account-card">
+          <h3 class="account-card__title">Мои данные</h3>
+          <form id="account-profile-form" action="#">
+            <div class="order-form__field">
+              <label class="order-form__label" for="profile-name">Имя</label>
+              <input class="order-form__input" id="profile-name" type="text" required>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="profile-email">E-mail</label>
+              <input class="order-form__input" id="profile-email" type="email" required>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="profile-phone">Телефон</label>
+              <input class="order-form__input" id="profile-phone" type="tel" placeholder="+7 (900) 000-00-00">
+            </div>
+            <button class="button button--primary" type="submit">Сохранить профиль</button>
+          </form>
+        </article>
+
+        <article class="account-card">
+          <h3 class="account-card__title">Избранные товары</h3>
+          <div class="favorites-dialog__body" id="account-favorites-list"></div>
+        </article>
+
+        <article class="account-card">
+          <h3 class="account-card__title">Уведомления</h3>
+          <div class="account-orders-list">
+            <div class="account-order-row">
+              <div>
+                <p class="account-order-row__id">Сегодня</p>
+                <p class="account-order-row__title">Скидка 10% на Ультрабук AirBook 14 активна в каталоге</p>
+              </div>
+              <span class="account-status">Акция</span>
+            </div>
+            <div class="account-order-row">
+              <div>
+                <p class="account-order-row__id">08.12.2026</p>
+                <p class="account-order-row__title">Заказ TM-2026-1089 готов к самовывозу на пр-те Вернадского, 78</p>
+              </div>
+              <span class="account-status">Готов</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__col">
+        <a class="site-footer__brand" href="index.html">
+          <span class="brand-logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor" stroke="none"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+          <span>techmirea</span>
+        </a>
+        <p class="site-footer__text">Интернет-магазин электроники и аксессуаров с доставкой по всей России.</p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Навигация в подвале">
+        <h2 class="site-footer__title">Разделы сайта</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">Главная</a></li>
+          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-footer__link" href="about.html">О нас</a></li>
+          <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Контакты</h2>
+        <ul class="site-footer__list">
+          <li class="site-footer__contact-item">
+            <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>г. Москва, пр-т Вернадского, д. 78</span>
+          </li>
+          <li class="site-footer__contact-item">
+            <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a class="site-footer__link" href="tel:+74956407824">+7 (495) 640-78-24</a>
+          </li>
+          <li class="site-footer__contact-item">
+            <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Ежедневно 09:00–21:00</span>
+          </li>
+          <li class="site-footer__contact-item">
+            <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a class="site-footer__link" href="mailto:support@techmirea.ru">support@techmirea.ru</a>
+          </li>
+        </ul>
+        <a class="button button--primary site-footer__cta" href="order.html">Оформить заявку</a>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">&copy; 2026 techmirea. Все права защищены.</p>
+    </div>
+
+    <a class="scroll-top" href="#">Наверх</a>
+  </footer>
+</body>
+</html>

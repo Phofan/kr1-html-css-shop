@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Модуль модального окна заявки (index.html)
-   ========================================================================== */
-
 function initOrderModal() {
   const orderDialog = document.getElementById('order-dialog');
   const closeDialogButton = document.getElementById('close-order-dialog');

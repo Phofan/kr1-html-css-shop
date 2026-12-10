@@ -1,16 +1,5 @@
-/* ==========================================================================
-   Основной JavaScript проекта ShopProject (ПР №15 + КР №4)
-   1. Функции расчёта, форматирования, статуса и краткого описания товара (ПР №15)
-   2. Вывод в консоль и безопасный вывод на страницу через textContent
-   3. Фича 4: Переключатель светлой/тёмной темы с круговой анимацией + Избранное (localStorage)
-   4. Динамическая подгрузка карточки товара по ?id= на product.html
-   5. Инициализация всех модулей КР №4 (каталог, корзина, модалка, валидация)
-   ========================================================================== */
-
 const THEME_STORAGE_KEY = 'shopproject-theme';
 const FAV_STORAGE_KEY = 'shopproject-favorites';
-
-// 1. Функции обработки данных товара (ПР №15)
 
 function formatPrice(price) {
   return `${price.toLocaleString('ru-RU')} руб.`;
@@ -38,8 +27,6 @@ function createProductSummary(item) {
   return `${item.title}: ${formatPrice(finalPrice)} Статус: ${status}.`;
 }
 
-// 2. Избранное с localStorage (Фича 4)
-
 function readFavorites() {
   try {
     const raw = localStorage.getItem(FAV_STORAGE_KEY);
@@ -54,7 +41,7 @@ function saveFavorites(ids) {
   try {
     localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(ids));
   } catch (_) {
-    // Игнорируем ограничения localStorage
+
   }
 }
 
@@ -75,6 +62,12 @@ function syncFavoriteButtons() {
   const favCountEl = document.getElementById('favorites-count');
   if (favCountEl) {
     favCountEl.textContent = String(favs.length);
+  }
+
+  const headerFavBadge = document.getElementById('header-fav-count');
+  if (headerFavBadge) {
+    headerFavBadge.textContent = String(favs.length);
+    headerFavBadge.classList.toggle('icon-badge--active', favs.length > 0);
   }
 }
 
@@ -101,8 +94,6 @@ function initFavorites() {
   });
 }
 
-// 3. Переключатель светлой/тёмной темы с анимацией (Фича 4)
-
 function initThemeToggle() {
   const toggleBtn = document.getElementById('theme-toggle');
   const root = document.documentElement;
@@ -125,7 +116,7 @@ function initThemeToggle() {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch (_) {
-      // Игнорируем ограничения localStorage
+
     }
   }
 
@@ -179,8 +170,6 @@ function initThemeToggle() {
   });
 }
 
-// 4. Динамическая подстановка товара по ?id= на странице product.html
-
 function initProductDetailPage() {
   const detailCard = document.querySelector('.product-card--detail');
   if (!detailCard || typeof products === 'undefined') return;
@@ -217,8 +206,6 @@ function initProductDetailPage() {
     addBtn.setAttribute('data-add-cart', String(item.id));
   }
 }
-
-// 5. Вывод ПР №15 в консоль и безопасный вывод на страницу (textContent)
 
 function runPr15Demo() {
   if (typeof product === 'undefined') return;
@@ -275,8 +262,6 @@ function runPr15Demo() {
   }
 }
 
-// 6. Единая точка запуска всех модулей
-
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   runPr15Demo();
@@ -286,4 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof initOrderModal === 'function') initOrderModal();
   if (typeof initFormValidation === 'function') initFormValidation();
   initFavorites();
+  if (typeof initHeaderFavoritesDrawer === 'function') initHeaderFavoritesDrawer();
+  if (typeof initChatWidget === 'function') initChatWidget();
+  if (typeof initAccountPage === 'function') initAccountPage();
 });

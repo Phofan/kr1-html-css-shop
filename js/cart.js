@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Фича 2 (КР №4): Корзина с localStorage, счётчиком в шапке и страницей cart.html
-   ========================================================================== */
-
 const CART_STORAGE_KEY = 'shopproject-cart';
 let toastTimerId = null;
 
@@ -19,7 +15,7 @@ function saveCart(items) {
   try {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
   } catch (_) {
-    // Игнорируем ограничения localStorage
+
   }
 }
 
@@ -53,6 +49,7 @@ function updateHeaderCartBadge() {
 
   const total = getCartTotalQuantity();
   badge.textContent = String(total);
+  badge.classList.toggle('icon-badge--active', total > 0);
   badge.classList.toggle('cart-badge--active', total > 0);
 }
 

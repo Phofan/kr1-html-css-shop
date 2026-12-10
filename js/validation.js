@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Фича 3 (КР №4): JS-валидация форм заявки с выводом текстов ошибок в DOM
-   Работает в модальной форме (index.html) и на странице заявки (order.html)
-   ========================================================================== */
-
 const LAST_ORDER_STORAGE_KEY = 'shopproject-last-order';
 
 function getErrorContainer(field) {
@@ -121,16 +116,21 @@ function initFormValidation() {
       const hiddenProduct = form.querySelector('[name="selected-product"]')?.value.trim() || '';
 
       try {
-        localStorage.setItem(
-          LAST_ORDER_STORAGE_KEY,
-          JSON.stringify({
-            name: clientName,
-            topic: hiddenProduct || topicText,
-            createdAt: new Date().toISOString(),
-          })
-        );
+        const orderRecord = {
+          id: `TM-2026-${String(Math.floor(1100 + Math.random() * 8800))}`,
+          date: new Date().toLocaleDateString('ru-RU'),
+          name: clientName,
+          topic: hiddenProduct || topicText,
+          total: 'По заявке',
+          status: 'В обработке',
+          createdAt: new Date().toISOString(),
+        };
+        localStorage.setItem(LAST_ORDER_STORAGE_KEY, JSON.stringify(orderRecord));
+        const prev = JSON.parse(localStorage.getItem('techmirea-orders') || '[]');
+        const next = Array.isArray(prev) ? [orderRecord, ...prev] : [orderRecord];
+        localStorage.setItem('techmirea-orders', JSON.stringify(next.slice(0, 15)));
       } catch (_) {
-        // Игнорируем ограничения localStorage
+
       }
 
       const targetId = form.getAttribute('data-success-target') || 'success-message';

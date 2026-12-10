@@ -1,11 +1,5 @@
-/* ==========================================================================
-   1. Переменные проекта — фирменная тема ShopProject
-   Палитра: тёплый камень (#f5f4f0), чистые белые карточки, глубокий графит
-   (#16181c) и сдержанный изумрудный акцент (#0f6b5c) с контрастом >= 5.5:1.
-   ========================================================================== */
-
 :root {
-  /* Цветовая система */
+
   --color-bg: #f5f4f0;
   --color-card: #ffffff;
   --color-surface: #ebe9e1;
@@ -27,35 +21,26 @@
   --color-rating: #9a3412;
   --color-white: #ffffff;
 
-  /* Типографика */
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Шкала отступов (4px grid) */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 36px;
 
-  /* Скругления (вложенная система) */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
 
-  /* Тени и переходы */
   --shadow-sm: 0 1px 2px rgba(22, 24, 28, 0.05);
   --shadow-md: 0 10px 26px rgba(22, 24, 28, 0.08);
   --shadow-lg: 0 24px 48px rgba(22, 24, 28, 0.22);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Размеры */
   --container-width: 1140px;
 }
-
-/* ==========================================================================
-   2. Базовые стили
-   ========================================================================== */
 
 *,
 *::before,
@@ -65,6 +50,18 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 body {
@@ -95,10 +92,6 @@ h3 {
 :target {
   scroll-margin-top: 96px;
 }
-
-/* ==========================================================================
-   3. Шапка, навигация и подвал
-   ========================================================================== */
 
 .site-header {
   position: sticky;
@@ -289,9 +282,17 @@ h3 {
   align-self: flex-start;
 }
 
-/* ==========================================================================
-   4. Общие элементы интерфейса
-   ========================================================================== */
+.site-footer__bottom {
+  max-width: var(--container-width);
+  margin: 28px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.site-footer__bottom .site-footer__copy {
+  margin: 0;
+}
 
 a {
   color: var(--color-primary);
@@ -408,10 +409,6 @@ a:focus-visible {
   color: var(--color-muted);
 }
 
-/* ==========================================================================
-   5. Компоненты страницы
-   ========================================================================== */
-
 .hero {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -521,7 +518,6 @@ a:focus-visible {
   color: var(--color-muted);
 }
 
-/* Преимущества — чистая нумерованная сетка карточек */
 .advantages-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -553,7 +549,6 @@ a:focus-visible {
   color: var(--color-primary);
 }
 
-/* Сетка и карточки товаров */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -697,7 +692,6 @@ a:focus-visible {
   color: var(--color-muted);
 }
 
-/* Каталог и боковой фильтр */
 .catalog-layout {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -785,7 +779,6 @@ input[type="checkbox"] {
   height: 16px;
 }
 
-/* Таблицы характеристик и сравнения */
 .product-table {
   width: 100%;
   border-collapse: collapse;
@@ -837,7 +830,6 @@ input[type="checkbox"] {
   border-bottom: none;
 }
 
-/* Отзывы */
 .reviews {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -886,7 +878,6 @@ input[type="checkbox"] {
   color: var(--color-muted);
 }
 
-/* FAQ аккордеон */
 .faq {
   display: grid;
   gap: 10px;
@@ -938,7 +929,6 @@ input[type="checkbox"] {
   color: var(--color-muted);
 }
 
-/* Контакты */
 .contacts-list {
   display: grid;
   gap: 12px;
@@ -964,10 +954,6 @@ input[type="checkbox"] {
   color: var(--color-primary);
   flex-shrink: 0;
 }
-
-/* ==========================================================================
-   6. Форма и модальное окно
-   ========================================================================== */
 
 .order-dialog {
   width: min(100% - 32px, 580px);
@@ -1111,10 +1097,6 @@ input[type="checkbox"] {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   7. Кнопка «Наверх» (fixed)
-   ========================================================================== */
-
 .scroll-top {
   position: fixed;
   bottom: var(--space-lg);
@@ -1139,11 +1121,6 @@ input[type="checkbox"] {
   transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   8. КР №4: Тема, корзина, избранное, поиск/сортировка, ошибки валидации, toast
-   ========================================================================== */
-
-/* Тёмная тема оформления ([data-theme="dark"]) */
 [data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #111317;
@@ -1204,40 +1181,84 @@ input[type="checkbox"] {
   color: #fca5a5;
 }
 
-/* Шапка: группа действий (корзина + переключатель темы) */
 .site-header__actions {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.site-nav__cart {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cart-badge {
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  position: relative;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.16s var(--ease-out);
 }
 
-.cart-badge--active {
+.icon-btn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn--active {
+  border-color: var(--color-primary);
   background-color: var(--color-primary);
   color: #ffffff;
 }
 
-/* Кнопка переключения темы + View Transitions круговая волна */
+.icon-btn--active:hover {
+  color: #ffffff;
+  background-color: var(--color-primary-dark);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.icon-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-badge--active,
+.cart-badge--active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
 .theme-toggle {
   width: 36px;
   height: 36px;
@@ -1321,7 +1342,6 @@ html.theme-smooth-fade .cart-summary {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 }
 
-/* Кнопка избранного на карточке */
 .fav-btn {
   position: absolute;
   top: 14px;
@@ -1354,7 +1374,6 @@ html.theme-smooth-fade .cart-summary {
   background-color: #fef2f2;
 }
 
-/* Дополнения карточек каталога */
 .product-card__meta {
   display: flex;
   justify-content: space-between;
@@ -1395,7 +1414,6 @@ html.theme-smooth-fade .cart-summary {
   flex: 1 1 auto;
 }
 
-/* Панель сортировки и поиска в каталоге */
 .catalog-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1439,7 +1457,6 @@ html.theme-smooth-fade .cart-summary {
   color: var(--color-muted);
 }
 
-/* Ошибки JS-валидации в DOM */
 .order-form__error {
   display: block;
   margin-top: 6px;
@@ -1448,7 +1465,6 @@ html.theme-smooth-fade .cart-summary {
   color: var(--color-danger);
 }
 
-/* Страница корзины (cart.html) */
 .cart-layout {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -1597,7 +1613,6 @@ html.theme-smooth-fade .cart-summary {
   justify-items: center;
 }
 
-/* Всплывающее уведомление (toast) */
 .app-toast {
   position: fixed;
   left: 50%;
@@ -1620,4 +1635,434 @@ html.theme-smooth-fade .cart-summary {
 .app-toast--visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+.map-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-card__frame {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: 0;
+}
+
+.map-card__caption {
+  padding: 14px 20px;
+  font-size: 14px;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.stat-card {
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card__value {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card__label {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.about-banner {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.about-banner__title {
+  margin: 0 0 6px;
+  color: var(--color-on-dark);
+}
+
+.about-banner__text {
+  margin: 0;
+  color: var(--color-on-dark-muted);
+  max-width: 56ch;
+}
+
+.favorites-dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.favorites-dialog__body {
+  display: grid;
+  gap: 12px;
+}
+
+.favorites-dialog__empty {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+}
+
+.favorites-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+}
+
+.favorites-row__img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  padding: 4px;
+  border-radius: 6px;
+  background-color: #f7f6f2;
+}
+
+.favorites-row__title {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.favorites-row__title:hover {
+  text-decoration: underline;
+}
+
+.favorites-row__price {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.favorites-row__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+
+.favorites-row__btn {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.account-login {
+  max-width: 540px;
+}
+
+.account-header {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: var(--space-lg);
+}
+
+.account-header__user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.account-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.account-header__name {
+  margin: 0;
+  font-size: 20px;
+}
+
+.account-header__email {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.account-card {
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.account-card__title {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.account-orders-list {
+  display: grid;
+  gap: 10px;
+}
+
+.account-order-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+}
+
+.account-order-row__id {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+}
+
+.account-order-row__title {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.account-order-row__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+.account-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.chat-widget {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.chat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+.chat-toggle:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.chat-toggle__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #6ee7b7;
+}
+
+.chat-panel {
+  width: min(calc(100vw - 32px), 340px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-panel[hidden] {
+  display: none;
+}
+
+.chat-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
+}
+
+.chat-panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chat-panel__status {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #6ee7b7;
+}
+
+.chat-panel__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--color-on-dark);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chat-panel__messages {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: var(--color-bg);
+}
+
+.chat-msg {
+  margin: 0;
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.chat-msg--bot {
+  align-self: flex-start;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.chat-msg--user {
+  align-self: flex-end;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.chat-panel__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-card);
+}
+
+.chat-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chat-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.chat-panel__form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-card);
+}
+
+.chat-panel__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.chat-panel__send {
+  padding: 8px 12px;
+  font-size: 13px;
 }

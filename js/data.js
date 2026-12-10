@@ -1,4 +1,3 @@
-// Базовые данные магазина, одиночный объект (ПР №15) и каталог из 15 товаров (КР №4)
 const shopName = 'techmirea';
 const deliveryPrice = 500;
 const freeDeliveryThreshold = 70000;
@@ -247,5 +246,4 @@ const products = [
   },
 ];
 
-// Основной объект товара для проверок ПР №15
 const product = products[0];
