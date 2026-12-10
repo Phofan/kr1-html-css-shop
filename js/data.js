@@ -1,5 +1,5 @@
 // Базовые данные магазина, одиночный объект (ПР №15) и каталог из 15 товаров (КР №4)
-const shopName = 'ShopProject';
+const shopName = 'techmirea';
 const deliveryPrice = 500;
 const freeDeliveryThreshold = 70000;
 const isShopOpen = true;
